@@ -10,6 +10,7 @@ It computes a final grade (30% prelim, 30% midterm, 40% finals) and a PASSED/FAI
 
 Team description: We are a two-person team building a grade calculator with Git, pytest and CI.
 
+
 | Role      | Name | GitHub username |
 |-----------|------|-----------------|
 | Partner A |Kim Jamero      |jamerokim53-commits                 |
