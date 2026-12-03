@@ -12,8 +12,8 @@ Team description: (one sentence about your team – BOTH partners edit THIS line
 
 | Role      | Name | GitHub username |
 |-----------|------|-----------------|
-| Partner A |      |                 |
-| Partner B |      |                 |
+| Partner A |Kim Jamero      |jamerokim53-commits                 |
+| Partner B |Rhea Reambonanza      |rheareambonanza850-ux                 |
 
 ## How to run the tests
 
