@@ -37,3 +37,46 @@ def test_all_zero_scores():
 
 def test_all_perfect_scores():
     assert compute_final_grade(100, 100, 100) == pytest.approx(100.0)
+
+    
+
+# 74.99 is just below the passing mark, 75 is exactly on it
+@pytest.mark.parametrize(
+    "grade, expected",
+    [
+        (74.99, "FAILED"),
+        (75, "PASSED"),
+        (75.01, "PASSED"),
+        (0, "FAILED"),
+        (100, "PASSED"),
+    ],
+)
+def test_remark_boundary(grade, expected):
+    assert remark(grade) == expected
+
+
+# Invalid scores must raise ValueError in every position
+@pytest.mark.parametrize(
+    "prelim, midterm, finals",
+    [
+        (-1, 80, 80),
+        (101, 80, 80),
+        (80, -1, 80),
+        (80, 101, 80),
+        (80, 80, -1),
+        (80, 80, 101),
+    ],
+)
+def test_invalid_scores_raise_value_error(prelim, midterm, finals):
+    with pytest.raises(ValueError):
+        compute_final_grade(prelim, midterm, finals)
+
+
+def test_invalid_score_message():
+    with pytest.raises(ValueError, match="0-100"):
+        compute_final_grade(-5, 50, 50)
+
+
+# 77.77*0.3 + 88.88*0.3 + 99.99*0.4 = 89.991 -> rounded to 89.99
+def test_result_is_rounded_to_two_decimals():
+    assert compute_final_grade(77.77, 88.88, 99.99) == 89.99
